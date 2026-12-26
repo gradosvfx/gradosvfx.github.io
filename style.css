@@ -76,15 +76,15 @@ header { position: fixed; inset: 0 0 auto; z-index: 20; }
 .card .skill__tags { margin-top: auto; padding-top: .4rem; }
 .skill__tags li { font: .8rem/1.5 var(--font-mono); color: var(--accent-soft); background: var(--bg-color); border: 1px solid var(--border-color); border-radius: 6px; padding: .35rem .7rem; max-width: 100%; overflow-wrap: anywhere; }
 
-/* Proyectos: controles en su propia fila; no se recortan ni cubren tarjetas */
+/* Proyectos: flechas laterales en ordenador y debajo en móvil */
 .portfolio { padding-block: 55px 70px; }
 .portfolio__title p { max-width: 70ch; margin: .85rem auto 0; font-size: .95rem; }
-.carousel { min-width: 0; width: 100%; margin-top: 1.5rem; }
-.carousel__controls { display: flex; justify-content: flex-end; gap: .65rem; margin-bottom: .75rem; }
+.carousel { min-width: 0; width: 100%; margin-top: 1.5rem; display: flex; flex-direction: column; }
+.carousel__controls { order: 2; display: flex; justify-content: center; align-items: center; gap: 1.5rem; margin-top: 1rem; }
 .carousel__btn { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; flex: 0 0 46px; padding: 0 0 4px; border-radius: 50%; border: 1px solid var(--accent-color); background: var(--surface-color); color: var(--accent-color); font-family: system-ui, sans-serif; font-size: 2rem; line-height: 1; cursor: pointer; }
 .carousel__btn:hover:not(:disabled) { background: var(--surface-hover); }
 .carousel__btn:disabled { opacity: .48; cursor: default; }
-.proyect__gallery { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 12px; scroll-padding-inline: 4px; scrollbar-width: thin; scrollbar-color: var(--border-color) transparent; }
+.proyect__gallery { order: 1; min-width: 0; width: 100%; display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 12px; scroll-padding-inline: 4px; scrollbar-width: thin; scrollbar-color: var(--border-color) transparent; }
 .project__card { flex: 0 0 min(330px, calc(100% - 8px)); min-width: 0; display: flex; flex-direction: column; scroll-snap-align: start; overflow: hidden; background: var(--surface-color); color: var(--font-color); border: 1px solid var(--border-color); border-radius: 8px; text-decoration: none; transition: border-color .2s; }
 .project__card:hover, .project__card:focus-visible { border-color: var(--accent-color); }
 .project__media { height: 235px; }
@@ -136,8 +136,7 @@ footer .contact__buttons { justify-content: center; }
     .about__me .image img { max-height: 340px; }
     .services__card { margin-top: 1.5rem; }
     .portfolio__title p { font-size: .9rem; }
-    .carousel__controls { justify-content: center; }
-    .project__card { flex-basis: calc(100% - 8px); }
+    .project__card { flex-basis: 100%; }
     .project__media { height: auto; aspect-ratio: 4 / 3; }
     .project__caption { padding: 1rem; }
     .freelancer { min-height: 0; padding-block: 2.5rem; }
@@ -149,25 +148,27 @@ footer .contact__buttons { justify-content: center; }
     *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
 
-
-.carousel {
-    display: flex;
-    flex-direction: column;
-}
-
-.carousel__controls {
-    order: 2;
-    position: static;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 1.5rem;
-    margin-top: 1rem;
-    margin-bottom: 0;
-}
-
-.carousel__btn {
-    position: static;
-    transform: none;
-    pointer-events: auto;
+/* Ordenador: espacio reservado para cada flecha, fuera de las tarjetas. */
+@media (min-width: 901px) {
+    .carousel {
+        display: grid;
+        grid-template-columns: 46px minmax(0, 1fr) 46px;
+        column-gap: 12px;
+        align-items: center;
+    }
+    .carousel__controls {
+        display: contents;
+    }
+    .carousel__btn--prev {
+        grid-column: 1;
+        grid-row: 1;
+    }
+    .proyect__gallery {
+        grid-column: 2;
+        grid-row: 1;
+    }
+    .carousel__btn--next {
+        grid-column: 3;
+        grid-row: 1;
+    }
 }

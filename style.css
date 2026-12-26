@@ -641,20 +641,26 @@ body { height: auto; min-height: 100vh; overflow-x: hidden; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .project__card:hover { transform: none; } }
 
 /* ===== Fix desbordamiento lateral en móvil ===== */
-html, body { overflow-x: clip; max-width: 100%; }
-
-/* El menú móvil se esconde a la derecha y, al estar en un header fijo, escapa del overflow del body. Lo recortamos en su contenedor. */
-@media (max-width: 1200px) {
-  .navbar { overflow-x: clip; }
+html, body {
+  overflow-x: hidden !important;
+  width: 100%;
+  max-width: 100%;
 }
 
-/* ===== Carrusel de proyectos ===== */
-/* Flechas DENTRO del contenedor (antes iban en -10px y la derecha se cortaba).
-   !important para ganar al <style> que está dentro del HTML. */
+/* El menú móvil vive en un header fijo y se escapa del overflow.
+   Recortamos header y navbar para que no ensanchen la página. */
+@media (max-width: 1200px) {
+  header, .navbar { overflow-x: clip; }
+}
+
+/* El carrusel se queda dentro de su caja */
+.carousel, .proyect__gallery { max-width: 100%; }
+
+/* Carrusel: flechas dentro del contenedor */
 .carousel__btn--prev { left: 8px !important; }
 .carousel__btn--next { right: 8px !important; }
 
-/* Móvil/tablet: el carrusel se desliza con el dedo, ocultamos las flechas */
+/* Móvil/tablet: se desliza con el dedo, sin flechas */
 @media (max-width: 768px) {
   .carousel__btn { display: none !important; }
 }

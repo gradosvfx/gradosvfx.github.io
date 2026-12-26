@@ -156,7 +156,35 @@
 <h2 class="text-3xl md:text-5xl">Proyectos</h2>
 <p class="text-muted text-sm md:text-base">Laboratorios de ciberseguridad y proyectos de desarrollo documentados en GitHub: objetivos, herramientas, procedimientos y resultados.</p>
 </div>
-<div class="proyect__gallery flex justify-content-center flex-wrap gap-4 mt-6">
+
+<style>
+  .carousel { position: relative; margin-top: 2rem; }
+  .proyect__gallery {
+    display: flex; flex-wrap: nowrap; gap: 1.5rem;
+    overflow-x: auto; scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    padding: 6px 6px 18px;
+    scrollbar-width: none; -ms-overflow-style: none;
+  }
+  .proyect__gallery::-webkit-scrollbar { display: none; }
+  .proyect__gallery .project__card { flex: 0 0 auto; scroll-snap-align: start; }
+  .carousel__btn {
+    position: absolute; top: 42%; transform: translateY(-50%); z-index: 5;
+    width: 46px; height: 46px; border-radius: 50%;
+    border: 1px solid #1db98a; background: rgba(10,24,38,.9); color: #35f2a0;
+    font-size: 1.7rem; line-height: 1; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s, transform .2s;
+  }
+  .carousel__btn:hover { background: #12304a; transform: translateY(-50%) scale(1.07); }
+  .carousel__btn--prev { left: -10px; }
+  .carousel__btn--next { right: -10px; }
+  @media (max-width: 600px){ .carousel__btn{ width:40px; height:40px; } }
+</style>
+
+<div class="carousel">
+<button class="carousel__btn carousel__btn--prev" type="button" aria-label="Proyectos anteriores">&#8249;</button>
+<div class="proyect__gallery" id="projectGallery">
 <a class="project__card" href="https://github.com/gradosvfx/ctf-writeups" rel="noopener noreferrer" target="_blank">
 <div class="project__media">
 <img alt="Ilustración de write-ups de CTF" loading="lazy" src="./assets/ctf.png"/>
@@ -208,6 +236,18 @@
 </div>
 </a>
 </div>
+<button class="carousel__btn carousel__btn--next" type="button" aria-label="Más proyectos">&#8250;</button>
+</div>
+
+<script>
+  (function(){
+    var g = document.getElementById('projectGallery');
+    if(!g) return;
+    var step = function(){ return Math.max(g.clientWidth * 0.8, 320); };
+    document.querySelector('.carousel__btn--next').addEventListener('click', function(){ g.scrollBy({left: step(), behavior:'smooth'}); });
+    document.querySelector('.carousel__btn--prev').addEventListener('click', function(){ g.scrollBy({left: -step(), behavior:'smooth'}); });
+  })();
+</script>
 </section>
 </div>
 <!--FREE LANCER SECTION -->

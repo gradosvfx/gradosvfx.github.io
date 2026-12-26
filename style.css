@@ -283,3 +283,21 @@ html, body { overflow-x: hidden !important; width: 100%; max-width: 100%; }
 .carousel__btn--prev { left: 8px !important; }
 .carousel__btn--next { right: 8px !important; }
 @media (max-width: 768px) { .carousel__btn { display: none !important; } }
+/* ===== FIX real responsive ===== */
+/* Que el padding/borde NO sume ancho (esta era la causa del desborde) */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Red de seguridad */
+html, body { overflow-x: hidden; max-width: 100%; }
+
+/* Menú móvil (header fijo) recortado para que no ensanche */
+@media (max-width: 1200px) { header, .navbar { overflow-x: clip; } }
+
+/* Carrusel dentro de su caja + FLECHAS VISIBLES (por dentro) */
+.carousel, .proyect__gallery { max-width: 100%; }
+.carousel__btn { display: flex !important; }
+.carousel__btn--prev { left: 8px !important; }
+.carousel__btn--next { right: 8px !important; }
+@media (max-width: 480px) {
+  .carousel__btn { width: 38px !important; height: 38px !important; font-size: 1.3rem !important; }
+}

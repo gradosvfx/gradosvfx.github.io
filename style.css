@@ -172,3 +172,42 @@ footer .contact__buttons { justify-content: center; }
         grid-row: 1;
     }
 }
+
+@media (min-width: 901px) {
+
+    .home__page {
+        min-height: 100vh;
+    }
+
+    .carousel {
+        position: relative;
+        display: block;
+    }
+
+    .carousel__controls {
+        display: block;
+        position: absolute;
+        inset: 0;
+        margin: 0;
+        pointer-events: none;
+    }
+
+    .carousel__btn {
+        position: absolute;
+        top: 42%;
+        transform: translateY(-50%);
+        pointer-events: auto;
+        width: min(46px, calc(var(--page-gutter) - 12px));
+        height: 46px;
+    }
+
+    .carousel__btn--prev {
+        left: auto;
+        right: calc(100% + 8px);
+    }
+
+    .carousel__btn--next {
+        right: auto;
+        left: calc(100% + 8px);
+    }
+}

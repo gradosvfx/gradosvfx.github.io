@@ -150,26 +150,24 @@ footer .contact__buttons { justify-content: center; }
 }
 
 
-@media (max-width: 650px) {
-    .carousel {
-        position: relative;
-    }
+.carousel {
+    display: flex;
+    flex-direction: column;
+}
 
-    .proyect__gallery .project__card {
-        flex-basis: 100%;
-    }
+.carousel__controls {
+    order: 2;
+    position: static;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    margin-bottom: 0;
+}
 
-    .carousel__controls {
-        position: absolute;
-        left: 14px;
-        right: 14px;
-        top: 100px;
-        justify-content: space-between;
-        z-index: 5;
-        pointer-events: none;
-    }
-
-    .carousel__btn {
-        pointer-events: auto;
-    }
+.carousel__btn {
+    position: static;
+    transform: none;
+    pointer-events: auto;
 }

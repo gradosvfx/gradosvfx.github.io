@@ -639,3 +639,16 @@ body { height: auto; min-height: 100vh; overflow-x: hidden; }
  .freelancer h2 { line-height: 1.3; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .project__card:hover { transform: none; } }
+
+/* ===== Fix desbordamiento lateral en móvil ===== */
+html, body { overflow-x: clip; max-width: 100%; }
+
+/* El menú móvil se esconde a la derecha y, al estar en un header fijo, escapa del overflow del body. Lo recortamos en su contenedor. */
+@media (max-width: 1200px) {
+  .navbar { overflow-x: clip; }
+}
+
+/* En móvil el carrusel se desliza con el dedo: ocultamos las flechas (sobresalían -10px por los lados y también empujaban la pantalla). */
+@media (max-width: 600px) {
+  .carousel__btn { display: none; }
+}
